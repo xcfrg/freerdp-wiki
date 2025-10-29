@@ -13,21 +13,21 @@ analyze a TLS-encrypted RDP session.
 
 If you are looking for instructions on how to develop the FreeRDP
 Wireshark RDP Analyzer, read the [Wireshark
-Development](Wireshark-Development) article instead.
+Development](Wireshark-Development.md) article instead.
 
 # Sample Wireshark RDP Captures
 
 Sample Wireshark RDP captures can be found in the [Network Level
-Authentication](Network-Level-Authentication) article.
+Authentication](Network-Level-Authentication.md) article.
 
 # Exporting Self-Signed Certificate with its Private Key
 
 If you want to take your own captures, you will need to extract your
 server’s certificate with its private key. The easiest way to do so is
-with [Jailbreak](Jailbreak) (Win32 only) or [Mimikatz](Mimikatz) (win32
+with [Jailbreak](Jailbreak.md) (Win32 only) or [Mimikatz](Mimikatz.md) (win32
 and winx64). Once you managed to get a certificate with an exportable
 private key, you can follow the steps for [Certificate
-Exportation](Certificate-Export) in a format usable by Wireshark.
+Exportation](Certificate-Export.md) in a format usable by Wireshark.
 
 # Configuring the Wireshark SSL Dissector
 

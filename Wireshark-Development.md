@@ -2,7 +2,7 @@
 
 This page is intended for those who wish to develop the FreeRDP
 Wireshark RDP protocol analyzer. If you only want to use Wireshark, you
-should look at the [Wireshark Usage](Wireshark-Usage) page instead.
+should look at the [Wireshark Usage](Wireshark-Usage.md) page instead.
 
 # Useful Links
 

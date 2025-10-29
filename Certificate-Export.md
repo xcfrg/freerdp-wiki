@@ -11,7 +11,7 @@ begin, click “Next” at the welcome screen:
 
 Select “Yes, export the private key” at the “Export Private Key” screen.
 If this option is unavailable, then the key has been marked as
-non-exportable. Refer to the [Wireshark Usage](Wireshark-Usage) article
+non-exportable. Refer to the [Wireshark Usage](Wireshark-Usage.md) article
 to find ways of getting an exportable private key.
 
 ![](images/certificate/export_private_key.png)

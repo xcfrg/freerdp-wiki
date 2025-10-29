@@ -8,7 +8,7 @@ excellent and nice looking documentation can be done.
 While no special tool is required to write doxygen-formatted comments, a
 lot of time can be saved if your editor supports the auto-completion of
 such comments. Auto-completion of doxygen comments is supported by
-[Eclipse](Eclipse).
+[Eclipse](Eclipse.md).
 
 ## Installation
 

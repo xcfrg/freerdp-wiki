@@ -39,7 +39,7 @@ pop-up](http://tipstank.com/2010/05/23/solve-eclipse-black-pop-up-code-assist-bo
 One of the advantages of cmake is that it can generate project files for
 a variety of IDEs, including Eclipse. Instructions on how to generate an
 Eclipse project can be found in the [compilation
-instructions](Compilation).
+instructions](Compilation.md).
 
 Once the project is created, you can import it in your current
 workspace:

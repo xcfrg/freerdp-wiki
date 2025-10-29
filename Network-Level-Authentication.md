@@ -2,15 +2,15 @@
 
 # Annotated Packet Captures
 
-[Windows XP to Windows 7, Local Logon](NLA-WinXP-Win7)  
-[Windows 7 to Windows Server 2008 R2, Domain Logon](NLA-Win7-Win2K8R2)  
+[Windows XP to Windows 7, Local Logon](NLA-WinXP-Win7.md)  
+[Windows 7 to Windows Server 2008 R2, Domain Logon](NLA-Win7-Win2K8R2.md)  
 [Windows 7 to Windows Server 2008 R2, Domain Logon, Suppress Extended
-Protection](NLA-Win7-Win2K8R2-SEP)
+Protection](NLA-Win7-Win2K8R2-SEP.md)
 
 Each annotated packet capture comes with the original wireshark packet
 capture bundled with the private key required to decrypt the packets. To
 configure wireshark such that it can use the private keys to decrypt the
-captures, refer to the [Wireshark Usage](Wireshark-Usage) article.
+captures, refer to the [Wireshark Usage](Wireshark-Usage.md) article.
 
 # Documentation
 

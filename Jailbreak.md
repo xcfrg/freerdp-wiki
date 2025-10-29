@@ -27,5 +27,5 @@ Tasks-\>Export”:
 
 This should launch the certificate export wizard. From this point, it
 should be the same as a regular certificate export. Follow the rest of
-the instructions in the [Certificate Export](Certificate-Export)
+the instructions in the [Certificate Export](Certificate-Export.md)
 article.
