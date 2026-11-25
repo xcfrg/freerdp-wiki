@@ -1,3 +1,5 @@
+# FAQ
+
 ## Smartcard logon
 
 See https://www.hardening-consulting.com/en/posts/20231004-smartcard-logon.html for a guide.
@@ -23,11 +25,9 @@ In any case:
 
 Windows 7 uses outdated `sha1` hash for certificates. This is disabled by modern linux systems, so you can not connect with a failure of `ERRCONNECT_TLS_CONNECT_FAILED`
 
-* Try adding `/tls-seclevel:1` ( or `/tls-seclevel:0` depending on distribution) to enable `OpenSSL` legacy and a security level low enough for the connection to work
+* Try adding `/tls:seclevel:0` to lower the `OpenSSL` security level enough for the connection to work
 
-NOTE: With `FreeRDP 3.x` the command changed to `/tls:seclevel:0` 
-
-### ERRCONNECT_TLS_CONNECT_FAILED 
+### Troubleshooting
 
 If you have issues and the above fix does not help try to check if your `openssl` can connect to the target with
 ```
@@ -39,57 +39,23 @@ if that command fails to establish a connection it might be due to:
 1. No `RDP` server running on the target (or blocked by firewall rules)
 1. No common ciphers supported (for example, the server uses outdated `TLS 1.0` while you are on latest & greatest `SSL` which do no longer allow `TLS 1.0`)
 
-## Mouse Wheel not working with wlfreerdp under KDE/Wayland
+## Microsoft Entra ID (Azure AD)
 
-It is necessary to put the scrolling speed to 5 or higher in the KDE mouse settings. Otherwise there is a weird behaviour, that scrolling is not recognized by MS-Windows.
+### Logging in with an Entra ID account
 
-_Originally posted by @0140454 in https://github.com/FreeRDP/FreeRDP/issues/6766#issuecomment-769016036_
+1. Username and password: prefix the username with `.\AzureAD\`, e.g. `/u:".\AzureAD\user@org.com"`. See https://github.com/FreeRDP/FreeRDP/issues/5972
+2. Microsoft Entra authentication: use `/sec:aad`
 
-## Azure / Office 365 Credentials
+### Azure Virtual Desktop (AVD)
 
-Use `/u:.\\AzureAD\\user@org.com` or `/u:'.\AzureAD\user@org.com'` (captioned by the '')
+First you need to get the rdpw file from the webportal, see https://github.com/FreeRDP/FreeRDP/issues/13094#issuecomment-5058825883
 
-See https://github.com/FreeRDP/FreeRDP/issues/5972
-
-## Connect to Azure Virtual Desktop (AVD)
-
-First you need to get the rdpw file from the webportal.
-
-Log into https://client.wvd.microsoft.com/arm/webclient/v2/index.html
-
-[update] https://github.com/FreeRDP/FreeRDP/issues/13094#issuecomment-5058825883
-
-~~Set the resource launch method to "Download the rdp file"
-![screenshot](https://user-images.githubusercontent.com/16671433/253764177-911f3877-e46f-47af-bbe9-ed19146c0a90.png)~~
-
-Then you can launch the session by calling
-
-`freerdp <path to rdpw.rdpw> /gateway:type:arm /u:<username>`
-
-or
-
-`freerdp <path to rdpw.rdpw> /gateway:type:arm /sec:aad`
-
-The username is usually the same format as the Office 365 Credentials above. Sometimes only /sec:aad works
+Then connect with `sdl-freerdp <file.rdpw> /gateway:type:arm` and one of the login methods above.
 
 ## FreeRDP shipped with my distribution is rather old - is there a recent version?
-The FreeRDP team provides nightly builds for some distributions have a look to [Pre-Builds](/FreeRDP/FreeRDP/wiki/PreBuilds).
 
-For ubuntu it is also possible to use [remmina](https://remmina.org/) which is shipping their own build of freerdp
-
-For other distributions are currently no daily packages available so you will need to build from source - see [compilation](/FreeRDP/FreeRDP/wiki/Compilation). 
+The FreeRDP team provides a Flatpak with the latest release and nightly builds for some distributions, see [PreBuilds](PreBuilds.md). Otherwise you will need to build from source, see [Compilation](Compilation.md).
 
 ## I am experiencing severe audio lag when viewing multimedia content.
-Further reading:
-* http://comments.gmane.org/gmane.network.freerdp.devel/1469
-* https://github.com/FreeRDP/FreeRDP/issues/352
 
-### For v1.0.x
-Use the ``--data latency:X --`` argument to specify the audio latency.  X is in milliseconds.
-
-Example command line:
-
-``xfreerdp -u user --no-nla -f --plugin rdpsnd --data latency:50 -- 192.168.x.x``
-
-## Windows client does not provide any output
-Windows does not allow terminal output from an application. Try ``wfreerdp.exe >log.txt 2>&1`` to redirect the output to a file.
+Use the `/sound:latency:X` argument to specify the audio latency. X is in milliseconds.

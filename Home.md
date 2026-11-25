@@ -1,29 +1,19 @@
-**Welcome to the FreeRDP wiki!**
+# **Welcome to the FreeRDP wiki!**
 
-[How to report a Bug](BugReporting.md)
+For an overview on FreeRDP clients and servers, see [Overview](Overview.md)
 
-- [Pre-Builds](PreBuilds.md)
-- [Compilation](Compilation.md)
-- [Manuals](manuals)
-- [Frequently Asked Questions - FAQ](FAQ.md)
+For installation packages, see [PreBuilds](PreBuilds.md)
+
+For a list of frequently asked questions, see [FAQ](FAQ.md)
+
+To report a bug, see [BugReporting](BugReporting.md)
+
+For instructions on compiling, see [Compilation](Compilation.md)
+
+For the code style guide, see [Coding Guidelines](Coding-Guidelines.md)
+
 - [New command line](CommandLineInterface.md)
-- [clang scan-build](clang-scan-build.md)
-- [Eclipse IDE](Eclipse.md)
-- [Coding Guidelines](Coding-Guidelines.md)
 - [Reference Documentation](Reference-Documentation.md)
-- [Network Level Authentication](Network-Level-Authentication.md)
-- [Git Version Control](Git-Version-Control.md)
-- [QA for Developers/Testers](Quality-Assurance-(QA).md)
-- [Multimedia Redirection](Multimedia-Redirection.md)
 - [RemoteApp](RemoteApp.md)
-- [RemoteFX](RemoteFX.md)
-- [Plugins](Plugins.md)
-- [Doxygen](Doxygen.md)
-- [Keyboard](Keyboard.md)
-- [License Change](License-Change.md)
-- [USB Redirection](USB-Redirection.md)
 - [Wireshark Usage](Wireshark-Usage.md)
-- [Wireshark Development](Wireshark-Development.md)
-- [Windows GDI](Windows-GDI.md)
-- [Windows Media Center](Windows-Media-Center.md)
 - [Migrate your code to FreeRDP3](FreeRDP3-migration-notes.md)

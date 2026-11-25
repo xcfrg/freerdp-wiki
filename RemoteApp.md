@@ -1,25 +1,13 @@
-# compatibility
-
-It seems wlfreerdp doesn’t support remoteapp. See [Ticket
-6573](https://github.com/FreeRDP/FreeRDP/issues/6573#issuecomment-726103549).  
-On my side: wlfreerdp opens fullscreen and after login the screen is
-black. After waiting a few minutes the Session is closed from
-serversite.  
-So if you want to use remoteapp use xfreerdp.
-
 # RemoteApp
 
-RemoteApp is defined in
-<span style="text-align:center;">[=\[MS-RDPERP\]: Remote Desktop
-Protocol: Remote Programs Virtual Channel
-Extension==](http://msdn.microsoft.com/en-us/library/cc242568/)</span>
+RemoteApp is defined in [\[MS-RDPERP\]: Remote Desktop Protocol: Remote Programs Virtual Channel Extension](http://msdn.microsoft.com/en-us/library/cc242568/)
 
-# Packet Captures
+## Packet Captures
 
 Windows 7 SP1 to Windows Server 2008 R2 (Firefox 4):
 [mstsc_remoteapp.zip](files/pcap/mstsc_remoteapp.zip)
 
-# Virtual Channels
+## Virtual Channels
 
 Even though \[MS-RDPERP\] mentions a single virtual channel, “rail”, the
 packet capture shows the client registering “rail”, “rail_ri” and
@@ -28,12 +16,9 @@ packet capture shows the client registering “rail”, “rail_ri” and
 More details about “rail_ri” and “rail_wi” can be found on this
 [page](https://learn.microsoft.com/en-us/archive/msdn-technet-forums/d91b20a2-96af-406c-aa56-085058a0af44).
 
-# Usage
+## Usage
 
-RemoteApp support was introduced in FreeRDP 1.0, so you should get the
-latest sources from git.
-
-`./client/X11/xfreerdp -u <username> -p <password> --app --plugin rail --data "<exe_or_file>:<working_dir>:<arguments>" -- <hostname>`
+`sdl-freerdp /u:<username> /p:<password> "/app:program:<exe_or_file>,workdir:<working_dir>,cmd:<arguments>" /v:<hostname>`
 
 **exe_or_file**: usually a program alias prefixed with “\|\|”, otherwise
 a full path to an executable file.
@@ -48,24 +33,11 @@ For instance, if you configure your server to export the command prompt,
 it will have the “cmd” alias by default. You could then get the windows
 command prompt with a command like this:
 
-`./client/X11/xfreerdp -u Administrator -p Password --app --plugin rail --data "||cmd" -- 192.168.1.200`
-
-If you haven’t installed FreeRDP globally on your system and you are
-running from the source tree, change —plugin rail.so to —plugin
-channels/rail/rail.so.
+`sdl-freerdp /u:Administrator /p:Password "/app:program:||cmd" /v:192.168.1.200`
 
 Alternatively, it is possible to use full paths to launch a program
 instead of an alias. Please note, however, that Windows Server 2008 R2
 SP1 disallows this by default and you need to enable it in the group
 policies. In this case, the command would look like:
 
-`./client/X11/xfreerdp -u Administrator -p Password --app --plugin rail --data "%windir%\system32\cmd.exe" -- 192.168.1.200`
-
-You may also want to try newer syntax:  
-`xfreerdp /u:user /d:domain /p:password /app:"||calc" /v:server`
-
-There is currently an issue where the usage of the colon ‘:’ conflicts
-with the —data argument separator, so paths like
-“C:\Windows\System32\cmd.exe” won’t work. If you are experiencing such
-issues, use environment variables like `%windir%` to work around the
-problem until a more permanent solution is found.
+`sdl-freerdp /u:Administrator /p:Password "/app:program:C:\Windows\System32\cmd.exe" /v:192.168.1.200`
